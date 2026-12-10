@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+pnpm-lock.yaml
+yarn.lock
+package-lock.json
+
+# Next.js
+/.next/
+/out/
+
+# Environment variables
+.env*.local
+
+# Prisma
+.prisma/
+generated/
+
+# Docker
+.dockerignore
+
+# Debug
+node-debug.log*
+
+# Misc
+.DS_Store
+Turbofiles
