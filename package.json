@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "tsx --test src/lib/scoring.test.ts src/app/api/analyze/route.test.ts",
     "docker:build": "docker build -t nexus-ai-saas .",
     "docker:run": "docker run -p 3000:3000 nexus-ai-saas",
     "db:push": "prisma db push",

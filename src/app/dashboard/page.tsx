@@ -1,98 +1,72 @@
-import "../../styles/globals.css";
+"use client";
+
+import { useMemo, useState } from "react";
+import { Activity, ArrowDownRight, ArrowUpRight, Bell, ChevronDown, CircleHelp, Command, Download, Globe2, LayoutDashboard, LockKeyhole, Menu, MoreHorizontal, Network, Search, Shield, ShieldAlert, ShieldCheck, SlidersHorizontal, Sparkles, TerminalSquare, Timer, X } from "lucide-react";
+
+type Assessment = { riskScore: number; severity: "critical" | "high" | "medium" | "low"; factors: { id: string; label: string; points: number; evidence: string }[]; recommendations: string[] };
+type EventRow = { id: string; source: string; region: string; service: string; event: string; time: string; score: number; severity: Assessment["severity"] };
+
+const initialEvents: EventRow[] = [
+  { id: "EVT-9021", source: "185.220.101.42", region: "Frankfurt, DE", service: "SSH · 22", event: "Credential attack pattern", time: "12 sec ago", score: 91, severity: "critical" },
+  { id: "EVT-9020", source: "45.83.64.19", region: "Amsterdam, NL", service: "HTTPS · 443", event: "First-seen geographic origin", time: "1 min ago", score: 68, severity: "high" },
+  { id: "EVT-9019", source: "10.14.8.203", region: "Internal network", service: "DNS · 53", event: "Elevated outbound data volume", time: "4 min ago", score: 42, severity: "medium" },
+  { id: "EVT-9018", source: "103.152.18.7", region: "Singapore, SG", service: "RDP · 3389", event: "Sensitive service targeted", time: "8 min ago", score: 78, severity: "high" },
+  { id: "EVT-9017", source: "172.16.4.28", region: "Internal network", service: "HTTPS · 443", event: "Baseline traffic", time: "12 min ago", score: 8, severity: "low" },
+];
+
+const trend = [28, 36, 30, 46, 39, 54, 44, 62, 48, 57, 42, 70, 54, 63, 45, 76, 59, 68, 52, 82, 60, 72, 55, 91, 69, 76, 62, 84, 71, 96, 66, 79, 58, 72, 49, 67];
+const severityStyle: Record<string, string> = { critical: "bg-rose-400/10 text-rose-300 ring-rose-400/20", high: "bg-orange-400/10 text-orange-300 ring-orange-400/20", medium: "bg-amber-300/10 text-amber-200 ring-amber-300/20", low: "bg-emerald-400/10 text-emerald-300 ring-emerald-400/20" };
 
 export default function DashboardPage() {
-  return (
-    <main className="min-h-screen bg-gray-900/80 backdrop-blur-lg">
-      <nav className="border-b border-gray-800/50 bg-gray-900/50 backdrop-blur-lg sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded bg-brand-600 flex items-center justify-center">
-              <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2h2a2 2 0 002-2v-6l2-3v6l2 3v-6l2zm2-6h10m-10 0h10m-7-3h7m-7 3H5m7 3v9m-9 3v-9"/>
-              </svg>
-            </div>
-            <span className="text-xl font-bold">Nexus AI</span>
-          </div>
-          <div className="hidden md:flex items-center gap-4">
-            <a href="#" className="text-gray-300 hover:text-white transition-colors">Profile</a>
-            <a href="#" className="text-gray-300 hover:text-white transition-colors">Settings</a>
-          </div>
-          <button className="md:hidden bg-brand-600 py-2 px-4 rounded-full text-white font-medium">
-            Menu
-          </button>
-        </div>
-      </nav>
+  const [events, setEvents] = useState(initialEvents);
+  const [query, setQuery] = useState("");
+  const [severity, setSeverity] = useState("all");
+  const [selected, setSelected] = useState<EventRow | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [form, setForm] = useState({ sourceIp: "198.51.100.24", protocol: "ssh", destinationPort: 22, failedLogins: 12, bytesSent: 1500000, unusualHour: true, newCountry: false });
+  const visibleEvents = useMemo(() => events.filter((event) => (severity === "all" || event.severity === severity) && `${event.source} ${event.region} ${event.event} ${event.id}`.toLowerCase().includes(query.toLowerCase())), [events, severity, query]);
 
-      <div className="max-w-7xl mx-auto py-8 px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* KPI Cards */}
-          <div className="lg:col-span-2 space-y-6">
-            <div className="bg-dark border border-border rounded-2xl p-6">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-medium text-gray-400">Active Projects</h3>
-                <span className="text-brand-500 font-semibold">12</span>
-              </div>
-              <p className="text-3xl font-bold">12</p>
-            </div>
-            <div className="bg-dark border border-border rounded-2xl p-6">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-medium text-gray-400">Monthly Revenue</h3>
-                <span className="text-brand-500 font-semibold">$47,820</span>
-              </div>
-              <p className="text-3xl font-bold">$47.8k</p>
-            </div>
-            <div className="bg-dark border border-border rounded-2xl p-6">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-medium text-gray-400">Team Members</h3>
-                <span className="text-brand-500 font-semibold">47</span>
-              </div>
-              <p className="text-3xl font-bold">47</p>
-            </div>
-          </div>
+  async function analyzeEvent(event: typeof form) {
+    setLoading(true); setError("");
+    try {
+      const response = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(event) });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Could not analyze event.");
+      const assessment = result.assessment as Assessment;
+      const row: EventRow = { id: `EVT-${Math.floor(9022 + Math.random() * 7000)}`, source: event.sourceIp, region: event.newCountry ? "New region" : "Unmapped source", service: `${event.protocol.toUpperCase()} · ${event.destinationPort}`, event: assessment.factors[0]?.label ?? "Baseline traffic", time: "just now", score: assessment.riskScore, severity: assessment.severity };
+      setEvents((current) => [row, ...current]); setSelected(row);
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Analysis request failed."); }
+    finally { setLoading(false); }
+  }
 
-          {/* Recent Activity */}
-          <div>
-            <div className="bg-dark border border-border rounded-2xl p-6">
-              <h3 className="text-lg font-semibold mb-4">Recent Activity</h3>
-              <div className="space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded bg-gray-800 flex items-center justify-center flex-shrink-0">
-                    <svg className="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                  </div>
-                  <div className="flex-1">
-                    <p className="font-medium">Sarah uploaded new design system</p>
-                    <p className="text-xs text-gray-400">2 minutes ago</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded bg-gray-800 flex items-center justify-center flex-shrink-0">
-                    <svg className="w-4 h-4 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                  </div>
-                  <div className="flex-1">
-                    <p className="font-medium">New AI model deployed</p>
-                    <p className="text-xs text-gray-400">15 minutes ago</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded bg-gray-800 flex items-center justify-center flex-shrink-0">
-                    <svg className="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2h2a2 2 0 002-2v-6l2-3v6l2 3v-6l2zm2-6h10m-10 0h10m-7-3h7m-7 3H5m7 3v9m-9 3v-9"/>
-                    </svg>
-                  </div>
-                  <div className="flex-1">
-                    <p className="font-medium">Database optimized for performance</p>
-                    <p className="text-xs text-gray-400">2 hours ago</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+  function downloadReport() {
+    const csv = ["id,source,region,service,event,score,severity", ...visibleEvents.map((item) => [item.id, item.source, item.region, item.service, item.event, item.score, item.severity].map((value) => `"${String(value).replaceAll('"', '""')}"`).join(","))].join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); const anchor = document.createElement("a"); anchor.href = url; anchor.download = "sentinel-threat-events.csv"; anchor.click(); URL.revokeObjectURL(url);
+  }
+
+  return <main className="min-h-screen bg-[#080b12] text-slate-100">
+    <aside className={`fixed inset-y-0 left-0 z-50 flex w-[248px] flex-col border-r border-white/[.07] bg-[#0b0f18] px-4 py-5 transition-transform lg:translate-x-0 ${menuOpen ? "translate-x-0" : "-translate-x-full"}`}>
+      <div className="flex items-center justify-between px-2"><a href="/" className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/20"><Shield size={19} strokeWidth={2.5}/></span><span className="text-[15px] font-bold tracking-tight">SENTINEL<span className="text-cyan-300">/AI</span></span></a><button aria-label="Close navigation" className="lg:hidden" onClick={() => setMenuOpen(false)}><X size={19}/></button></div>
+      <div className="mt-9 px-3 text-[10px] font-semibold uppercase tracking-[.18em] text-slate-600">Workspace</div>
+      <nav className="mt-3 space-y-1">{[[LayoutDashboard, "Overview", true], [Activity, "Threat intelligence", false], [Network, "Network map", false], [TerminalSquare, "Event explorer", false], [Globe2, "Asset inventory", false]].map(([Icon, label, active]: any) => <a key={label} href="#events" className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] ${active ? "border border-cyan-300/10 bg-cyan-300/[.08] text-cyan-200" : "text-slate-400 hover:bg-white/[.04] hover:text-slate-100"}`}><Icon size={16}/>{label}{label === "Threat intelligence" && <span className="ml-auto rounded bg-rose-400/15 px-1.5 py-0.5 text-[10px] text-rose-300">6</span>}</a>)}</nav>
+      <div className="mt-8 px-3 text-[10px] font-semibold uppercase tracking-[.18em] text-slate-600">Manage</div><nav className="mt-3 space-y-1"><a href="#analyze" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] text-slate-400 hover:bg-white/[.04]"><SlidersHorizontal size={16}/>Detection rules</a><a href="#posture" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] text-slate-400 hover:bg-white/[.04]"><LockKeyhole size={16}/>Security posture</a></nav>
+      <div className="mt-auto rounded-xl border border-white/[.07] bg-white/[.025] p-3.5"><div className="flex items-center gap-2 text-xs font-medium text-slate-200"><span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"/>All systems operational</div><p className="mt-2 text-[11px] leading-relaxed text-slate-500">Telemetry pipeline is receiving events normally.</p><div className="mt-3 flex items-center justify-between text-[10px] text-slate-500"><span>Last checked</span><span>Live</span></div></div>
+      <div className="mt-4 flex items-center gap-3 border-t border-white/[.06] pt-4"><div className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-cyan-300 to-blue-500 text-[11px] font-bold text-slate-950">JD</div><div className="min-w-0 flex-1"><div className="truncate text-xs font-medium">Jordan Davis</div><div className="text-[10px] text-slate-500">Security analyst</div></div><MoreHorizontal size={17} className="text-slate-500"/></div>
+    </aside>
+    {menuOpen && <button aria-label="Close menu overlay" className="fixed inset-0 z-40 bg-black/60 lg:hidden" onClick={() => setMenuOpen(false)}/>}
+    <section className="min-h-screen lg:pl-[248px]">
+      <header className="sticky top-0 z-30 flex h-[62px] items-center justify-between border-b border-white/[.07] bg-[#080b12]/90 px-5 backdrop-blur-xl md:px-8"><div className="flex items-center gap-3"><button className="lg:hidden" aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Menu size={20}/></button><div className="hidden items-center gap-2 text-xs text-slate-500 sm:flex"><span>Workspace</span><span>/</span><span className="text-slate-200">Overview</span></div><div className="sm:hidden text-xs text-slate-300">Overview</div></div><div className="flex items-center gap-2 sm:gap-4"><div className="hidden items-center gap-2 rounded-md border border-white/[.08] bg-white/[.025] px-2.5 py-1.5 text-[10px] text-slate-500 md:flex"><Command size={12}/> Search anything <kbd className="ml-4 rounded border border-white/10 px-1 py-0.5">⌘ K</kbd></div><button aria-label="Help" className="hidden text-slate-500 hover:text-white sm:block"><CircleHelp size={17}/></button><button aria-label="Notifications" className="relative text-slate-400"><Bell size={17}/><span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-cyan-300"/></button><div className="h-5 border-l border-white/10"/><div className="flex items-center gap-2 text-xs"><div className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-cyan-300 to-blue-500 text-[10px] font-bold text-slate-950">JD</div><span className="hidden sm:block">Jordan Davis</span><ChevronDown size={13} className="hidden text-slate-500 sm:block"/></div></div></header>
+      <div className="mx-auto max-w-[1440px] px-5 py-7 md:px-8 md:py-9">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><div className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.2em] text-cyan-300"><span className="h-1.5 w-1.5 rounded-full bg-cyan-300"/>Security operations center</div><h1 className="text-[27px] font-semibold tracking-tight md:text-[32px]">Threat overview</h1><p className="mt-1.5 text-[13px] text-slate-500">Monitor, investigate, and respond to network activity.</p></div><div className="flex items-center gap-2"><span className="flex items-center gap-2 rounded-md border border-white/[.08] bg-white/[.025] px-3 py-2 text-[11px] text-slate-300"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"/>Live monitoring</span><button onClick={downloadReport} className="flex items-center gap-2 rounded-md border border-white/[.1] bg-white/[.04] px-3 py-2 text-[11px] font-medium hover:bg-white/[.08]"><Download size={14}/>Export</button></div></div>
+        <div className="mt-7 grid grid-cols-2 gap-3 xl:grid-cols-4">{[{ label: "Events analyzed", value: "24,891", delta: "+12.8%", up: true, icon: Activity, note: "vs. previous 24h" }, { label: "Threats detected", value: String(148 + events.filter(e => e.id.startsWith("EVT-1")).length), delta: "+4.3%", up: true, icon: ShieldAlert, note: "vs. previous 24h" }, { label: "Blocked automatically", value: "96.4%", delta: "+2.1%", up: true, icon: ShieldCheck, note: "of high-risk events" }, { label: "Mean response time", value: "1.8 min", delta: "−18.2%", up: false, icon: Timer, note: "vs. previous 24h" }].map((item) => <div key={item.label} className="rounded-xl border border-white/[.07] bg-[#0d121c] p-4 md:p-5"><div className="flex items-start justify-between"><span className="text-[11px] text-slate-500">{item.label}</span><item.icon size={16} className="text-slate-500"/></div><div className="mt-3 flex items-baseline gap-2"><span className="text-[25px] font-semibold tracking-tight">{item.value}</span><span className={`flex items-center text-[10px] ${item.up ? "text-emerald-300" : "text-cyan-300"}`}>{item.up ? <ArrowUpRight size={12}/> : <ArrowDownRight size={12}/>} {item.delta}</span></div><p className="mt-1 text-[10px] text-slate-600">{item.note}</p></div>)}</div>
+        <div className="mt-4 grid gap-4 xl:grid-cols-[1.65fr_1fr]"><section className="rounded-xl border border-white/[.07] bg-[#0d121c] p-4 md:p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-[13px] font-semibold">Threat activity</h2><p className="mt-1 text-[10px] text-slate-500">Risk-scored events across monitored endpoints</p></div><button className="rounded-md border border-white/[.08] px-2.5 py-1.5 text-[10px] text-slate-400">Last 24 hours <ChevronDown size={12} className="ml-2 inline"/></button></div><div className="mt-7 flex h-[150px] items-end gap-[3px] border-b border-l border-white/[.06] px-2 pb-0">{trend.map((height, index) => <div key={index} title={`Activity ${height}`} className="group relative flex-1 rounded-t-[2px] bg-gradient-to-t from-cyan-500/20 to-cyan-300/80 transition-all hover:from-cyan-400/60 hover:to-cyan-200" style={{ height: `${height}%` }}><div className="absolute inset-x-0 bottom-0 h-px bg-cyan-200/70 opacity-30"/></div>)}</div><div className="mt-2 flex justify-between pl-1 text-[9px] text-slate-600"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>Now</span></div><div className="mt-4 flex flex-wrap gap-4 text-[10px] text-slate-500"><span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-sm bg-cyan-300"/>Analyzed events</span><span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-sm bg-rose-300"/>High-risk detections</span><span className="ml-auto text-slate-600">Illustrative demo telemetry</span></div></section>
+          <section id="analyze" className="rounded-xl border border-cyan-300/[.14] bg-gradient-to-br from-cyan-300/[.045] to-[#0d121c] p-4 md:p-5"><div className="flex items-center justify-between"><div><div className="flex items-center gap-2"><Sparkles size={14} className="text-cyan-300"/><h2 className="text-[13px] font-semibold">Analyze telemetry</h2></div><p className="mt-1 text-[10px] text-slate-500">Explainable, rule-based risk assessment</p></div><span className="rounded border border-cyan-300/10 bg-cyan-300/[.06] px-2 py-1 text-[9px] text-cyan-200">DEMO</span></div><div className="mt-4 grid grid-cols-2 gap-2.5"><label className="col-span-2 text-[10px] text-slate-500">Source IP<input value={form.sourceIp} onChange={e => setForm({ ...form, sourceIp: e.target.value })} className="mt-1.5 w-full rounded-md border border-white/[.08] bg-[#080b12] px-2.5 py-2 text-[11px] text-slate-200"/></label><label className="text-[10px] text-slate-500">Protocol<select value={form.protocol} onChange={e => setForm({ ...form, protocol: e.target.value })} className="mt-1.5 w-full rounded-md border border-white/[.08] bg-[#080b12] px-2.5 py-2 text-[11px] text-slate-200"><option>ssh</option><option>https</option><option>http</option><option>tcp</option><option>udp</option><option>dns</option></select></label><label className="text-[10px] text-slate-500">Destination port<input type="number" value={form.destinationPort} onChange={e => setForm({ ...form, destinationPort: Number(e.target.value) })} className="mt-1.5 w-full rounded-md border border-white/[.08] bg-[#080b12] px-2.5 py-2 text-[11px] text-slate-200"/></label><label className="text-[10px] text-slate-500">Failed logins<input type="number" value={form.failedLogins} onChange={e => setForm({ ...form, failedLogins: Number(e.target.value) })} className="mt-1.5 w-full rounded-md border border-white/[.08] bg-[#080b12] px-2.5 py-2 text-[11px] text-slate-200"/></label><label className="text-[10px] text-slate-500">Bytes sent<input type="number" value={form.bytesSent} onChange={e => setForm({ ...form, bytesSent: Number(e.target.value) })} className="mt-1.5 w-full rounded-md border border-white/[.08] bg-[#080b12] px-2.5 py-2 text-[11px] text-slate-200"/></label><label className="flex items-center gap-2 text-[10px] text-slate-400"><input type="checkbox" checked={form.unusualHour} onChange={e => setForm({ ...form, unusualHour: e.target.checked })} className="accent-cyan-300"/>Unusual hour</label><label className="flex items-center gap-2 text-[10px] text-slate-400"><input type="checkbox" checked={form.newCountry} onChange={e => setForm({ ...form, newCountry: e.target.checked })} className="accent-cyan-300"/>New region</label></div>{error && <p role="alert" className="mt-2 text-[10px] text-rose-300">{error}</p>}<button disabled={loading} onClick={() => analyzeEvent(form)} className="mt-4 flex w-full items-center justify-center gap-2 rounded-md bg-cyan-300 py-2.5 text-[11px] font-semibold text-slate-950 transition-colors hover:bg-cyan-200 disabled:opacity-50"><Sparkles size={14}/>{loading ? "Analyzing telemetry…" : "Run threat analysis"}</button></section></div>
+        <section id="events" className="mt-4 overflow-hidden rounded-xl border border-white/[.07] bg-[#0d121c]"><div className="flex flex-col justify-between gap-3 border-b border-white/[.06] p-4 sm:flex-row sm:items-center md:px-5"><div><h2 className="text-[13px] font-semibold">Recent security events</h2><p className="mt-1 text-[10px] text-slate-500">Investigate and prioritize detected activity</p></div><div className="flex gap-2"><div className="flex min-w-0 items-center gap-2 rounded-md border border-white/[.08] bg-[#080b12] px-2.5"><Search size={13} className="shrink-0 text-slate-500"/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search events…" className="w-full bg-transparent py-1.5 text-[10px] outline-none placeholder:text-slate-600 sm:w-36"/></div><select value={severity} onChange={e => setSeverity(e.target.value)} aria-label="Filter by severity" className="rounded-md border border-white/[.08] bg-[#080b12] px-2 py-1.5 text-[10px] text-slate-300"><option value="all">All severity</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div></div><div className="overflow-x-auto"><table className="w-full min-w-[700px] text-left"><thead><tr className="border-b border-white/[.05] text-[9px] uppercase tracking-[.12em] text-slate-600"><th className="px-5 py-3 font-medium">Event / source</th><th className="px-4 py-3 font-medium">Service</th><th className="px-4 py-3 font-medium">Risk score</th><th className="px-4 py-3 font-medium">Severity</th><th className="px-4 py-3 font-medium">Observed</th><th className="px-4 py-3"/></tr></thead><tbody>{visibleEvents.map((event) => <tr key={event.id} onClick={() => setSelected(event)} className="cursor-pointer border-b border-white/[.035] last:border-0 hover:bg-white/[.025]"><td className="px-5 py-3"><div className="flex items-center gap-3"><div className={`grid h-7 w-7 place-items-center rounded-md ${event.severity === "critical" ? "bg-rose-400/10 text-rose-300" : "bg-slate-700/30 text-slate-400"}`}><ShieldAlert size={14}/></div><div><div className="text-[11px] font-medium text-slate-200">{event.event}</div><div className="mt-0.5 font-mono text-[9px] text-slate-500">{event.source} <span className="font-sans">· {event.region}</span></div></div></div></td><td className="px-4 py-3 font-mono text-[10px] text-slate-400">{event.service}</td><td className="px-4 py-3"><div className="flex items-center gap-2"><div className="h-1 w-14 overflow-hidden rounded-full bg-white/[.08]"><div className={`h-full rounded-full ${event.score >= 75 ? "bg-rose-400" : event.score >= 50 ? "bg-orange-300" : event.score >= 25 ? "bg-amber-300" : "bg-emerald-300"}`} style={{ width: `${event.score}%` }}/></div><span className="font-mono text-[10px] text-slate-300">{event.score}</span></div></td><td className="px-4 py-3"><span className={`rounded px-2 py-1 text-[9px] font-medium capitalize ring-1 ring-inset ${severityStyle[event.severity]}`}>{event.severity}</span></td><td className="px-4 py-3 text-[10px] text-slate-500">{event.time}</td><td className="px-4 py-3 text-slate-600"><MoreHorizontal size={16}/></td></tr>)}</tbody></table>{visibleEvents.length === 0 && <div className="py-8 text-center text-xs text-slate-500">No matching security events.</div>}</div><div className="flex items-center justify-between border-t border-white/[.06] px-5 py-3 text-[10px] text-slate-500"><span>Showing {visibleEvents.length} of {events.length} events</span><span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400"/>Updated just now</span></div></section>
+        <div className="mt-4 flex items-start gap-2 rounded-lg border border-amber-300/10 bg-amber-300/[.03] px-3 py-2.5 text-[10px] leading-relaxed text-slate-500"><Shield size={13} className="mt-0.5 shrink-0 text-amber-200"/><p><span className="font-medium text-amber-100">Academic demonstration.</span> This dashboard uses synthetic sample telemetry and an explainable heuristic scoring model. It is not connected to a production security feed and does not replace professional incident response.</p></div>
       </div>
-    </main>
-  );
+    </section>
+    {selected && <div className="fixed inset-0 z-[60] flex justify-end bg-black/55" onClick={() => setSelected(null)}><section role="dialog" aria-modal="true" aria-label="Event details" className="h-full w-full max-w-md overflow-y-auto border-l border-white/10 bg-[#0b0f18] p-6" onClick={e => e.stopPropagation()}><div className="flex items-center justify-between"><div><div className="text-[10px] uppercase tracking-[.16em] text-cyan-300">Event investigation</div><h2 className="mt-2 text-lg font-semibold">{selected.id}</h2></div><button onClick={() => setSelected(null)} aria-label="Close details" className="rounded-md p-2 text-slate-400 hover:bg-white/5"><X size={18}/></button></div><div className="mt-7 rounded-xl border border-white/[.08] bg-white/[.025] p-4"><div className="flex items-center justify-between"><span className="text-xs text-slate-400">Threat score</span><span className={`rounded px-2 py-1 text-[10px] capitalize ring-1 ring-inset ${severityStyle[selected.severity]}`}>{selected.severity}</span></div><div className="mt-3 text-4xl font-semibold">{selected.score}<span className="text-sm text-slate-600"> / 100</span></div><div className="mt-3 h-1 overflow-hidden rounded bg-white/10"><div className="h-full rounded bg-cyan-300" style={{ width: `${selected.score}%` }}/></div></div><h3 className="mt-6 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Event context</h3><div className="mt-3 divide-y divide-white/[.06] rounded-lg border border-white/[.07] px-3">{[["Source address", selected.source], ["Region", selected.region], ["Service", selected.service], ["Detection", selected.event], ["Observed", selected.time]].map(([label, value]) => <div key={label} className="flex justify-between gap-3 py-3 text-[11px]"><span className="text-slate-500">{label}</span><span className="text-right text-slate-200">{value}</span></div>)}</div><h3 className="mt-6 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Investigation guidance</h3><ul className="mt-3 space-y-2 text-[11px] leading-relaxed text-slate-400">{(selected.severity === "critical" ? ["Validate the source against trusted asset inventory", "Review authentication and endpoint records for correlated activity", "Escalate through your institution's incident response process"] : ["Correlate with neighboring events and baseline traffic", "Verify the asset owner and expected service behavior", "Document findings before taking operational action"]).map(item => <li key={item} className="flex gap-2"><span className="text-cyan-300">•</span>{item}</li>)}</ul><p className="mt-6 rounded-lg border border-amber-300/10 bg-amber-300/[.03] p-3 text-[10px] leading-relaxed text-amber-100/70">Synthetic demo record. Confirm all evidence independently; do not block or isolate production systems based only on this sample assessment.</p></section></div>}
+  </main>;
 }

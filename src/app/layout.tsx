@@ -4,8 +4,8 @@ import { Inter } from "next/font/google";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "Nexus AI SaaS",
-  description: "Next‑AI hybrid platform with premium branding and production‑ready features.",
+  title: "Sentinel/AI | Explainable Threat Intelligence",
+  description: "An academic cybersecurity capstone for explainable network threat scoring, telemetry analysis, and analyst workflows.",
 };
 
 export default function RootLayout({
@@ -15,7 +15,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={inter.className}>
-      <body className="min-h-screen bg-brand-900 text-white antialiased">{children}</body>
+      <body className="min-h-screen bg-[#080b12] text-white antialiased">{children}</body>
     </html>
   );
 }

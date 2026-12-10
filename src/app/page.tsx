@@ -1,63 +1,13 @@
-import "../styles/globals.css";
+import { Activity, ArrowRight, ArrowUpRight, BrainCircuit, ChevronRight, CircleDot, LockKeyhole, Radar, Shield, ShieldCheck, Sparkles, Waypoints } from "lucide-react";
+
+const steps = [{ n: "01", title: "Ingest", text: "Normalize network and authentication telemetry into a consistent event stream." }, { n: "02", title: "Evaluate", text: "Score behavioral signals with transparent, inspectable detection rules." }, { n: "03", title: "Explain", text: "Surface the evidence behind each alert and prioritize analyst review." }];
 
 export default function HomePage() {
-  return (
-    <main className="min-h-screen bg-gradient-to-b from-brand-900 via-dark:bg-dark via-dark from-50 to-transparent flex items-center justify-center px-4">
-      <div className="w-full max-w-4xl text-center">
-        <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-tight">
-          AI-Powered<br />
-          Collaboration Platform
-        </h1>
-        <p className="text-lg md:text-xl text-brand-400 mb-8 max-w-2xl mx-auto leading-relaxed">
-          Build, iterate, and ship faster with intelligent assistance. From code generation to design systems, Nexus AI adapts to your workflow.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/dashboard" className="inline-block bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-8 rounded-full transition-colors shadow-lg shadow-brand-600/20">
-            Start Building
-          </a>
-          <a href="#features" className="inline-block border-2 border-white hover:bg-brand-900/20 text-white font-medium py-3 px-8 rounded-full transition-colors">
-            Watch Demo
-          </a>
-        </div>
-        <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
-          <div className="bg-dark border border-border rounded-xl p-6">
-            <div className="w-12 h-12 bg-brand-950 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <svg className="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16Ha7 7 0 007 7v1a4 4 0 01-4 4H5a4 4 0 01-4-4v-1a7 7 0 007-7zm-3-3H6a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2v-8a2 2 0 00-2-2h-3m-3-3v12"/>
-              </svg>
-            </div>
-            <h3 className="text-xl font-semibold mb-2">Generative AI</h3>
-            <p className="text-sm text-muted">Create content, code, and designs with AI assistance</p>
-          </div>
-          <div className="bg-dark border border-border rounded-xl p-6">
-            <div className="w-12 h-12 bg-brand-950 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <svg className="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2h2a2 2 0 002-2v-6l2-3v6l2 3v-6l2 3zm-3-3h3m-3-3v3m3.96-4.08a7.962 7.962 0 01-1.48-.67Q11.99 6.06 11 6a4.982 4.982 0 00-4.991 5 4.985 4.985 0 005 4.994 4.982 4.982 0 01-1.49.67m-5.36 0a7.957 7.957 0 01-1.48.67Q6.67 13.94 6 14a4.98 4.98 0 004.99 5 4.98 4.98 0 005-4.994 4.98 4.98 0 001.49-.67m5.36 0a7.956 7.956 0 011.48.67q8.31 1.55 11 1.55t2.63 0 0-3.58z"/>
-              </svg>
-            </div>
-            <h3 className="text-xl font-semibold mb-2">Real-time Collaboration</h3>
-            <p className="text-sm text-muted">Work together instantly with live presence</p>
-          </div>
-          <div className="bg-dark border border-border rounded-xl p-6">
-            <div className="w-12 h-12 bg-brand-950 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <svg className="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2h2a2 2 0 002-2v-6l2-3v6l2 3v-6l2zm2-6h10m-10 0h10m-7-3h7m-7 3H5m7 3v9m-9 3v-9"/>
-              </svg>
-            </div>
-            <h3 className="text-xl font-semibold mb-2">Analytics & Insights</h3>
-            <p className="text-sm text-muted">Track usage, performance, and growth metrics</p>
-          </div>
-          <div className="bg-dark border border-border rounded-xl p-6">
-            <div className="w-12 h-12 bg-brand-950 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <svg className="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7l-1 3h12l1-3h-7v7m0 0v-3m3 3h-3M5 10v3h14v-3H5z"/>
-              </svg>
-            </div>
-            <h3 className="text-xl font-semibold mb-2">Security & Compliance</h3>
-            <p className="text-sm text-muted">Enterprise-grade security and SOC 2 readiness</p>
-          </div>
-        </div>
-      </div>
-    </main>
-  );
+  return <main className="min-h-screen overflow-hidden bg-[#080b12] text-slate-100"><nav className="relative z-10 mx-auto flex h-[72px] max-w-7xl items-center justify-between border-b border-white/[.07] px-5 md:px-8"><a href="/" className="flex items-center gap-2.5"><span className="grid h-8 w-8 place-items-center rounded-lg bg-cyan-300 text-slate-950"><Shield size={17} strokeWidth={2.5}/></span><span className="text-sm font-bold tracking-wide">SENTINEL<span className="text-cyan-300">/AI</span></span></a><div className="hidden items-center gap-8 text-xs text-slate-400 md:flex"><a href="#platform" className="hover:text-white">Platform</a><a href="#method" className="hover:text-white">Methodology</a><a href="/dashboard" className="hover:text-white">Dashboard</a></div><a href="/dashboard" className="flex items-center gap-2 rounded-md bg-cyan-300 px-4 py-2.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-cyan-200">Launch console<ArrowRight size={14}/></a></nav>
+    <section className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-24 pt-20 md:grid-cols-[1.08fr_.92fr] md:px-8 md:pb-32 md:pt-28"><div className="pointer-events-none absolute -left-40 top-10 h-[480px] w-[480px] rounded-full bg-cyan-500/[.055] blur-[110px]"/><div className="relative"><div className="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-200/15 bg-cyan-300/[.05] px-3 py-1.5 text-[10px] font-medium tracking-wide text-cyan-100"><Sparkles size={12}/>EXPLAINABLE SECURITY RESEARCH PLATFORM</div><h1 className="max-w-2xl text-[44px] font-semibold leading-[1.07] tracking-[-.045em] md:text-[64px]">See the signal.<br/><span className="text-cyan-300">Understand</span> the threat.</h1><p className="mt-6 max-w-xl text-[14px] leading-7 text-slate-400 md:text-[15px]">An explainable threat-intelligence dashboard for exploring network telemetry, prioritizing anomalous activity, and turning detection evidence into actionable analyst guidance.</p><div className="mt-8 flex flex-wrap gap-3"><a href="/dashboard" className="flex items-center gap-2 rounded-md bg-cyan-300 px-5 py-3 text-xs font-semibold text-slate-950 hover:bg-cyan-200">Explore the dashboard<ArrowRight size={14}/></a><a href="#method" className="flex items-center gap-2 rounded-md border border-white/10 px-5 py-3 text-xs text-slate-300 hover:bg-white/[.04]">How it works<ChevronRight size={14}/></a></div><div className="mt-9 flex flex-wrap gap-x-5 gap-y-2 text-[10px] text-slate-500"><span className="flex items-center gap-1.5"><ShieldCheck size={13} className="text-emerald-300"/>Transparent scoring logic</span><span className="flex items-center gap-1.5"><LockKeyhole size={13} className="text-cyan-300"/>Synthetic data by design</span></div></div>
+      <div className="relative mx-auto w-full max-w-[510px]"><div className="absolute inset-0 scale-90 rounded-full bg-cyan-300/[.06] blur-[70px]"/><div className="relative overflow-hidden rounded-xl border border-white/[.1] bg-[#0d121c] shadow-2xl shadow-black/40"><div className="flex h-11 items-center justify-between border-b border-white/[.07] px-4"><div className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400"/><span className="text-[10px] text-slate-400">Threat activity monitor</span></div><span className="font-mono text-[9px] text-slate-600">SOC / LIVE</span></div><div className="grid grid-cols-3 divide-x divide-white/[.06] border-b border-white/[.06]"><div className="p-4"><div className="text-[9px] text-slate-500">Events analyzed</div><div className="mt-2 text-xl font-semibold">24,891</div><div className="mt-1 text-[9px] text-emerald-300">+12.8% today</div></div><div className="p-4"><div className="text-[9px] text-slate-500">Flagged signals</div><div className="mt-2 text-xl font-semibold">148</div><div className="mt-1 text-[9px] text-orange-300">6 need review</div></div><div className="p-4"><div className="text-[9px] text-slate-500">Response time</div><div className="mt-2 text-xl font-semibold">1.8<span className="ml-1 text-[11px] text-slate-400">min</span></div><div className="mt-1 text-[9px] text-cyan-300">−18.2% today</div></div></div><div className="p-4"><div className="mb-4 flex items-center justify-between"><div className="text-[10px] font-medium text-slate-300">Activity risk trend</div><div className="flex items-center gap-1.5 text-[9px] text-slate-500"><CircleDot size={10} className="text-cyan-300"/>Signal volume</div></div><div className="relative h-32 overflow-hidden rounded-md bg-[linear-gradient(to_bottom,transparent_24%,rgba(255,255,255,.045)_25%,transparent_26%,transparent_49%,rgba(255,255,255,.045)_50%,transparent_51%,transparent_74%,rgba(255,255,255,.045)_75%,transparent_76%)]"><svg viewBox="0 0 440 125" preserveAspectRatio="none" className="h-full w-full"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#67e8f9" stopOpacity=".18"/><stop offset="100%" stopColor="#67e8f9" stopOpacity="0"/></linearGradient></defs><path d="M0 100 C22 90 28 84 44 90 S68 105 88 74 S118 88 132 69 S155 60 176 75 S204 53 220 66 S248 82 264 54 S289 63 306 45 S331 65 348 42 S375 50 392 27 S419 43 440 12 V125 H0Z" fill="url(#area)"/><path d="M0 100 C22 90 28 84 44 90 S68 105 88 74 S118 88 132 69 S155 60 176 75 S204 53 220 66 S248 82 264 54 S289 63 306 45 S331 65 348 42 S375 50 392 27 S419 43 440 12" fill="none" stroke="#67e8f9" strokeWidth="2" vectorEffect="non-scaling-stroke"/><circle cx="392" cy="27" r="4" fill="#67e8f9" stroke="#0d121c" strokeWidth="2" vectorEffect="non-scaling-stroke"/></svg></div><div className="mt-2 flex justify-between text-[8px] text-slate-600"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>NOW</span></div></div><div className="border-t border-white/[.06] p-4"><div className="mb-3 flex items-center justify-between"><span className="text-[10px] font-medium text-slate-300">Priority signals</span><a href="/dashboard" className="text-[9px] text-cyan-300">View all ↗</a></div><div className="space-y-2.5">{[["Critical", "Repeated SSH authentication failures", "91", "text-rose-300 bg-rose-300/10"], ["High", "Unusual origin and service access", "68", "text-orange-200 bg-orange-300/10"], ["Medium", "Elevated outbound traffic volume", "42", "text-amber-200 bg-amber-300/10"]].map(([level, label, score, style])=><div key={label} className="flex items-center gap-2.5"><span className={`rounded px-1.5 py-1 text-[8px] ${style}`}>{level}</span><span className="flex-1 truncate text-[9px] text-slate-400">{label}</span><span className="font-mono text-[9px] text-slate-300">{score}</span><ArrowUpRight size={11} className="text-slate-600"/></div>)}</div></div><div className="flex items-center justify-between border-t border-white/[.06] px-4 py-2.5 text-[8px] text-slate-600"><span>Illustrative sample dashboard</span><span>DEMO ENVIRONMENT</span></div></div></div></section>
+    <section id="platform" className="border-y border-white/[.06] bg-[#0b0f17]"><div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-5 py-6 md:grid-cols-4 md:px-8"><div className="flex items-center gap-3"><Radar size={18} className="text-cyan-300"/><div><div className="text-[11px] font-medium">Behavioral signals</div><div className="mt-1 text-[9px] text-slate-500">Context-aware detection</div></div></div><div className="flex items-center gap-3"><BrainCircuit size={18} className="text-cyan-300"/><div><div className="text-[11px] font-medium">Explainable scoring</div><div className="mt-1 text-[9px] text-slate-500">Evidence, not black boxes</div></div></div><div className="flex items-center gap-3"><Waypoints size={18} className="text-cyan-300"/><div><div className="text-[11px] font-medium">Event correlation</div><div className="mt-1 text-[9px] text-slate-500">Unified telemetry view</div></div></div><div className="flex items-center gap-3"><LockKeyhole size={18} className="text-cyan-300"/><div><div className="text-[11px] font-medium">Privacy-conscious demo</div><div className="mt-1 text-[9px] text-slate-500">Synthetic sample events</div></div></div></div></section>
+    <section id="method" className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24"><div className="max-w-xl"><div className="mb-3 text-[10px] font-semibold uppercase tracking-[.2em] text-cyan-300">Detection methodology</div><h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Built for analyst trust.</h2><p className="mt-4 text-sm leading-7 text-slate-400">Security signals should come with reasons. Sentinel pairs an inspectable scoring model with practical guidance, so every alert can be reviewed and challenged.</p></div><div className="mt-10 grid gap-4 md:grid-cols-3">{steps.map(({n,title,text})=><article key={n} className="rounded-xl border border-white/[.07] bg-[#0d121c] p-5"><div className="flex items-center justify-between"><span className="font-mono text-[11px] text-cyan-300">{n}</span><Activity size={16} className="text-slate-600"/></div><h3 className="mt-6 text-sm font-semibold">{title}</h3><p className="mt-2 text-xs leading-6 text-slate-500">{text}</p></article>)}</div></section>
+    <footer className="border-t border-white/[.06] px-5 py-6 md:px-8"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 text-[10px] text-slate-600 sm:flex-row"><span>Sentinel/AI · Academic capstone demonstration</span><span>Sample values are illustrative; no production security telemetry is connected.</span></div></footer>
+  </main>;
 }

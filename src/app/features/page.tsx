@@ -1,80 +1,16 @@
-import "../../styles/globals.css";
+import { Activity, BrainCircuit, Eye, Fingerprint, Network, Radar, ShieldCheck, Waypoints } from "lucide-react";
+
+const capabilities = [
+  { icon: Radar, title: "Behavioral signal analysis", text: "Evaluate authentication bursts, high-volume egress, unfamiliar origins, unusual hours, and sensitive service ports with explicit, inspectable rules." },
+  { icon: BrainCircuit, title: "Explainable risk scoring", text: "Inspect the evidence and weighted factors behind every event score instead of relying on opaque, unreviewable alerts." },
+  { icon: Network, title: "Telemetry event explorer", text: "Search and filter a prioritized event stream by severity, service, source, and region to support structured investigation." },
+  { icon: Activity, title: "Analyst response guidance", text: "Connect severity tiers to cautious, actionable investigation recommendations designed for educational workflows." },
+  { icon: Fingerprint, title: "Sample-data privacy", text: "Explore synthetic dashboard events without sending real network logs or sensitive credentials to an external model." },
+  { icon: Waypoints, title: "API-first architecture", text: "Submit normalized telemetry to a typed analysis endpoint and receive timestamped assessments ready for integration." },
+  { icon: Eye, title: "Transparent demonstration", text: "Separate sample metrics from verified results and clearly disclose where the academic prototype stops." },
+  { icon: ShieldCheck, title: "Defensive-by-design", text: "Present mitigations and evidence checks without executing blocking, isolation, or other disruptive operations." },
+];
 
 export default function FeaturesPage() {
-  return (
-    <main className="min-h-screen bg-gray-900/80">
-      <section className="py-20 lg:py-32">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-4">
-              Transform Your Workflow
-            </h2>
-            <p className="text-lg text-gray-400 max-w-2xl mx-auto">
-              Experience the power of AI-native collaboration with features designed
-              for modern teams.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Generative AI Card */}
-            <article className="bg-dark border border-border rounded-2xl p-8 hover:bg-brand-950 transition-colors duration-300 group">
-              <div className="w-12 h-12 bg-brand-950 rounded-xl flex items-center justify-center mb-6">
-                <svg className="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2h2a2 2 0 002-2v-6l2-3v6l2 3v-6l2zm2-6h10m-10 0h10m-7-3h7m-7 3H5m7 3v9m-9 3v-9"/>
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Generative AI</h3>
-              <p className="text-gray-400 leading-relaxed">
-                Create content, code, and designs instantly with AI assistance. From
-                writing marketing copy to generating full functions, our models adapt
-                to your style and context.
-              </p>
-            </article>
-
-            {/* Real-time Collaboration Card */}
-            <article className="bg-dark border border-border rounded-2xl p-8 hover:bg-brand-950 transition-colors duration-300 group">
-              <div className="w-12 h-12 bg-brand-950 rounded-xl flex items-center justify-center mb-6">
-                <svg className="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2h2a2 2 0 002-2v-6l2-3v6l2 3v-6l2zm2-6h10m-10 0h10m-7-3h7m-7 3H5m7 3v9m-9 3v-9"/>
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Real-time Collaboration</h3>
-              <p className="text-gray-400 leading-relaxed">
-                Work together instantly with live presence editing, cursor tracking,
-                and conflict-free concurrent editing. No more merge conflicts.
-              </p>
-            </article>
-
-            {/* Analytics Card */}
-            <article className="bg-dark border border-border rounded-2xl p-8 hover:bg-brand-950 transition-colors duration-300 group">
-              <div className="w-12 h-12 bg-brand-950 rounded-xl flex items-center justify-center mb-6">
-                <svg className="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2h2a2 2 0 002-2v-6l2-3v6l2 3v-6l2zm2-6h10m-10 0h10m-7-3h7m-7 3H5m7 3v9m-9 3v-9"/>
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Analytics & Insights</h3>
-              <p className="text-gray-400 leading-relaxed">
-                Track usage, performance, and growth metrics with interactive dashboards.
-                Monitor key metrics, identify trends, and make data-driven decisions.
-              </p>
-            </article>
-
-            {/* Security Card */}
-            <article className="bg-dark border border-border rounded-2xl p-8 hover:bg-brand-950 transition-colors duration-300 group">
-              <div className="w-12 h-12 bg-brand-950 rounded-xl flex items-center justify-center mb-6">
-                <svg className="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2h2a2 2 0 002-2v-6l2-3v6l2 3v-6l2zm2-6h10m-10 0h10m-7-3h7m-7 3H5m7 3v9m-9 3v-9"/>
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Enterprise Security</h3>
-              <p className="text-gray-400 leading-relaxed">
-                SOC 2 Type II ready with end-to-end encryption, role-based access
-                control, and comprehensive audit logs. Your data is your priority.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
+  return <main className="min-h-screen bg-[#080b12] px-5 py-14 text-slate-100 md:px-8 md:py-20"><div className="mx-auto max-w-6xl"><a href="/" className="text-xs text-cyan-300">← Sentinel/AI home</a><div className="mt-12 max-w-2xl"><p className="text-[10px] font-semibold uppercase tracking-[.2em] text-cyan-300">Platform capabilities</p><h1 className="mt-3 text-4xl font-semibold tracking-tight">A security capstone built to be explained.</h1><p className="mt-4 text-sm leading-7 text-slate-400">Sentinel/AI combines a transparent heuristic engine, a typed analysis API, and an analyst-focused dashboard. It is an academic prototype, not a production detection or response system.</p></div><div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{capabilities.map(({icon: Icon,title,text})=><article key={title} className="rounded-xl border border-white/[.07] bg-[#0d121c] p-5"><Icon size={18} className="text-cyan-300"/><h2 className="mt-5 text-sm font-semibold">{title}</h2><p className="mt-2 text-xs leading-6 text-slate-500">{text}</p></article>)}</div><a href="/dashboard" className="mt-8 inline-flex items-center rounded-md bg-cyan-300 px-4 py-2.5 text-xs font-semibold text-slate-950">Open the demonstration console</a></div></main>;
 }

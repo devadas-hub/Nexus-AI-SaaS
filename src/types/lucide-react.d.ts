@@ -1,0 +1,36 @@
+declare module "lucide-react" {
+  import type { ComponentType, SVGProps } from "react";
+  type IconProps = SVGProps<SVGSVGElement> & { size?: string | number; strokeWidth?: string | number };
+  type IconComponent = ComponentType<IconProps>;
+  export const Activity: IconComponent;
+  export const ArrowDownRight: IconComponent;
+  export const ArrowRight: IconComponent;
+  export const ArrowUpRight: IconComponent;
+  export const Bell: IconComponent;
+  export const BrainCircuit: IconComponent;
+  export const ChevronDown: IconComponent;
+  export const ChevronRight: IconComponent;
+  export const CircleDot: IconComponent;
+  export const CircleHelp: IconComponent;
+  export const Command: IconComponent;
+  export const Download: IconComponent;
+  export const Eye: IconComponent;
+  export const Fingerprint: IconComponent;
+  export const Globe2: IconComponent;
+  export const LayoutDashboard: IconComponent;
+  export const LockKeyhole: IconComponent;
+  export const Menu: IconComponent;
+  export const MoreHorizontal: IconComponent;
+  export const Network: IconComponent;
+  export const Radar: IconComponent;
+  export const Search: IconComponent;
+  export const Shield: IconComponent;
+  export const ShieldAlert: IconComponent;
+  export const ShieldCheck: IconComponent;
+  export const SlidersHorizontal: IconComponent;
+  export const Sparkles: IconComponent;
+  export const TerminalSquare: IconComponent;
+  export const Timer: IconComponent;
+  export const Waypoints: IconComponent;
+  export const X: IconComponent;
+}

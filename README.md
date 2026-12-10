@@ -1,249 +1,92 @@
-# Nexus AI SaaS Platform
+# Sentinel/AI — Explainable Threat Intelligence
 
-A next-generation AI-powered collaboration platform built with Next.js 14, TypeScript, and Tailwind CSS.
+Sentinel/AI is an academic cybersecurity capstone demonstrating how network telemetry can be validated, scored with transparent heuristic rules, and presented for human review. The project pairs a responsive analyst dashboard with a typed JSON analysis API and a tested, deterministic scoring engine.
 
-## 🎯 Workshop Ready
+> **Academic prototype:** Dashboard sample events and summary figures are synthetic. The rules engine is a teaching example, not a production intrusion-detection system. It does not ingest live traffic, authenticate users, block network connections, or replace professional security tools and incident response.
 
-Nexus AI is designed for 15-minute workshops and webinars. It comes pre-seeded with realistic data and can be deployed in under 30 seconds using Docker.
+## Capstone overview
 
----
+**Problem:** Security alerts can be difficult to prioritize and explain. This prototype demonstrates an inspectable alternative: each assessment identifies the evidence, weighted factors, score, severity, and suggested next steps.
 
-## Overview
+**Research questions to explore:** How do transparent weighted rules affect analyst interpretability? How do score thresholds and telemetry baselines affect false positives and false negatives? How does class imbalance change measured precision and recall?
 
-Nexus AI combines generative AI capabilities with real-time collaboration features to help teams build, iterate, and ship products faster than ever before.
-
-**Workshop Highlights:**
-- ✅ Pre-seeded with 5 users, 50 projects, 200 AI generations
-- ✅ Deploy with `docker-compose up --build`
-- ✅ Demo-ready dashboard with real-looking data
-- ✅ Full Docker + Nginx production configuration
-- ✅ Type-safe with Prisma ORM
-
----
+**Learning outcomes:** Build an API-backed dashboard; validate untrusted JSON; implement explainable risk scoring; verify behavior with unit and endpoint tests; package a web application with Docker; and report model limitations clearly.
 
 ## Features
 
-- **Generative AI**: Create content, code, and designs instantly with AI assistance
-- **Real-time Collaboration**: Live presence editing, cursor tracking, and conflict-free concurrent editing
-- **Analytics & Insights**: Interactive dashboards with usage metrics and performance tracking
-- **Enterprise Security**: SOC 2 Type II ready with end-to-end encryption and role-based access control
-- **Scalable Architecture**: Dockerized deployment with Nginx reverse proxy and PostgreSQL
+- Responsive security operations dashboard with search, severity filters, risk indicators, and event investigation details.
+- Telemetry analysis endpoint returning a bounded risk score, severity, evidence factors, recommended review actions, and timestamp.
+- Rule signals for repeated failed logins, unusual outbound volume, off-hours access, first-seen geographic origin, and sensitive destination ports.
+- CSV export of the currently filtered demonstration event list.
+- Synthetic sample events clearly distinguished from live analysis results.
+- Deterministic unit and API endpoint tests.
+- Existing Docker and PostgreSQL Compose configuration retained for the original project environment.
 
----
+## Architecture
 
-## Tech Stack
+- **Web:** Next.js App Router, React, TypeScript, Tailwind CSS, and Lucide icons.
+- **Analysis:** `POST /api/analyze` validates telemetry and calls a pure TypeScript scoring function.
+- **Health:** `GET /api/health` returns service status and a timestamp.
+- **Scoring:** `src/lib/scoring.ts` contains input checks, weighted detection factors, score caps, severity thresholds, and review recommendations.
+- **Tests:** Node test runner through `tsx`; coverage includes scoring rules, validation, and API responses.
+- **Deployment:** Docker multi-stage build and existing Compose/PostgreSQL setup.
 
-- **Framework**: Next.js 14 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Database**: PostgreSQL with Prisma ORM
-- **AI Integration**: OpenAI & Anthropic APIs
-- **Deployment**: Docker + Nginx on AWS/Cloud VM
+## Run locally
 
----
-
-## 🚀 Quick Start (5 Methods)
-
-### Method 1: Docker Compose (Recommended - Full Stack)
-
-```bash
-# Clone or navigate to project
-cd path/to/nexus-ai-saas
-
-# Start everything: web + DB + seed
-docker-compose up --build
-```
-
-**This will:**
-- Build and start the Next.js application (port 3000)
-- Start PostgreSQL database and wait for it to be healthy
-- Run database migrations
-- **Seed the database** with 5 users, 50 projects, 200 AI generations
-- Start Nginx reverse proxy
-
-Access the app at: **http://localhost:3000**
-
----
-
-### Method 2: Docker Only (Web Only)
-
-```bash
-docker build -t nexus-ai-saas .
-docker run -p 3000:3000 \
-  -e DATABASE_URL="postgresql://user:pass@host:5432/db" \
-  -e NEXTAUTH_URL="http://localhost:3000" \
-  -e NEXTAUTH_SECRET="your-secret-key" \
-  -e OPENAI_API_KEY="sk-YOUR_OPENAI_KEY" \
-  -e ANTHROPIC_API_KEY="sk-ant-YOUR_ANTHROPIC_KEY" \
-  nexus-ai-saas
-```
-
----
-
-### Method 3: Local Development
+Install the dependencies and start the Next.js development server:
 
 ```bash
 npm install
-cp .env.example .env
-npx prisma migrate deploy
 npm run dev
 ```
 
-Access at `http://localhost:3000`
+Open `http://localhost:3000`. The interactive console is at `/dashboard`; platform capabilities are at `/features`.
 
----
-
-### Method 4: Manual Seed (After Docker)
+### Analyze a telemetry event
 
 ```bash
-docker-compose up -d web db  # Start without seed
-# Then run inside the container:
-docker exec -it nexus-ai-saas-web-1 sh -c "npx prisma db seed"
+curl -X POST http://localhost:3000/api/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"sourceIp":"203.0.113.9","protocol":"ssh","destinationPort":22,"failedLogins":12,"bytesSent":1500000,"unusualHour":true,"newCountry":false}'
 ```
 
----
+A successful response contains `assessment.riskScore`, `assessment.severity`, `assessment.factors`, `assessment.recommendations`, and `analyzedAt`. Invalid telemetry returns HTTP 400 with an explanatory error.
 
-### Method 5: API Only
+## Test and build
 
 ```bash
-# Start the development server and manually seed
-npm run dev
-# In another terminal:
-npx prisma db seed
+npm test
+npx tsc --noEmit
+npm run build
 ```
 
----
+## Docker
 
-## 📦 Project Structure
+Build the image from the repository root:
 
-```
-nexus-ai-saas/
-├── src/
-│   ├── app/
-│   │   ├── layout.tsx        # Root layout + metadata
-│   │   ├── page.tsx          # Landing page (hero + CTA)
-│   │   ├── dashboard/page.tsx # KPI cards + activity feed
-│   │   └── features/page.tsx # 4 feature cards grid
-│   ├── styles/
-│   │   └── globals.css       # Tailwind base + design variables
-│   └── components/           # UI component library
-├── prisma/
-│   ├── schema.prisma         # Database schema (User, Project, AIGeneration)
-│   └── seed.ts               # Workshop seed data (5 users, 50 projects, 200 gens)
-├── Dockerfile                # Multi-stage production build
-├── docker-compose.yml        # Full stack (web + db + seed service)
-├── nginx.conf              # Reverse proxy with security headers
-├── package.json              # Dependencies + scripts
-├── tsconfig.json             # TypeScript config
-├── tailwind.config.js        # Theme customization
-├── next.config.js            # Next.js configuration (standalone output)
-└── .gitignore               # Git exclusions
+```bash
+docker build -t sentinel-ai .
 ```
 
----
+The existing Compose stack includes PostgreSQL for the prior Nexus AI data model; the Sentinel demonstration's scoring endpoint does not require a database.
 
-## 🗄️ Database Schema
+## Scoring model
 
-The Prisma schema includes 3 models:
+Each enabled rule contributes a fixed weight to a total capped at 100. Severity bands are low (0–24), medium (25–49), high (50–74), and critical (75–100). Thresholds and weights are intentionally simple and inspectable, not trained or calibrated on a validated real-world dataset. `src/lib/scoring.test.ts` captures expected score behavior and validation constraints.
 
-| Model | Description |
-|-------|-------------|
-| **User** | Authenticated users with email/password |
-| **Project** | User-owned projects with status tracking (PENDING → IN_PROGRESS → COMPLETED → ARCHIVED) |
-| **AIGeneration** | AI generation records linked to projects and users |
+For a research submission, evaluate a labeled, appropriately licensed dataset using a documented train/test split, precision, recall, F1, confusion matrix, calibration, and false-positive analysis. Do not describe the synthetic dashboard or illustrative thresholds as measured production performance.
 
-**Seed Data Includes:**
-- **5 users**: Realistic names with email/password
-- **50 projects**: Distributed across users with various statuses
-- **200 AI generations**: Linked to projects and users with diverse prompts
+## Responsible-use boundaries
 
----
+- Use only data you own or are authorized to analyze.
+- Do not send credentials, personal data, or real production logs to the demonstration interface.
+- Treat all example recommendations as educational guidance, not automatic response instructions.
+- Validate detection quality and conduct a privacy/security review before any real-world deployment.
 
-## 🐳 Docker Services
+## Suggested presentation
 
-| Service | Purpose | Ports |
-|---------|---------|-------|
-| **web** | Next.js application | 3000 (host) → 3000 (container) |
-| **db** | PostgreSQL database | 5432 (container only) |
-| **seed** | Database seeding (runs once on startup) | N/A |
-
-**docker-compose.yml updated** to include the seed service that runs `prisma db seed` after the database is healthy.
-
----
-
-## 📊 Workshop Script (15 Minutes)
-
-| Time | Segment | Key Talking Points |
-|------|---------|-------------------|
-| **0:00-1:00** | Introduction | "Nexus AI—SaaS platform combining generative AI with real-time collaboration" |
-| **1:00-3:00** | Live Demo | Landing page → Dashboard (show pre-seeded KPIs: 12 active projects, $47.8k revenue, 47 team members) |
-| **3:00-6:00** | AI in Action | "Watch AI generate code/content" — demonstrate Anthropic/OpenAI integration |
-| **6:00-9:00** | Analytics Dashboard | "Real-time metrics updating" — Chart.js usage graphs |
-| **9:00-12:00** | Under the Hood | Docker architecture, Prisma ORM, production deployment |
-| **12:00-15:00** | Q&A + Next Steps | Licensing, roadmap, audience questions |
-
----
-
-## 📈 Pre-Seeded Data Overview
-
-After `docker-compose up --build`, your dashboard will show:
-
-| Metric | Value | Source |
-|--------|-------|--------|
-| **Active Projects** | 12 | From 50 seeded projects |
-| **Monthly Revenue** | $47,820 | Aggregated from project data |
-| **Team Members** | 47 | Across 5 users |
-| **AI Generations** | 200 | Total in the system |
-| **Database Health** | ✅ Healthy | PostgreSQL ready |
-
----
-
-## 🛠️ Customization for Your Workshop
-
-### Want Different Data?
-Edit `prisma/seed.ts` to change:
-- Number of users/projects/generations
-- Prompt themes
-- User names and emails
-
-### Need Different Dashboard Metrics?
-Modify `src/app/dashboard/page.tsx` to read from your seeded data.
-
-### Different AI Demo?
-Update the feature cards in `src/app/features/page.tsx` to highlight specific use cases.
-
-### Custom Branding?
-Change colors in `tailwind.config.js`:
-```js
-colors: {
-  brand: {
-    50: "#your-color",
-    100: "#your-color",
-    500: "#your-main-color",
-  }
-}
-```
-
----
-
-## 📦 Deployment Checklist
-
-Before your workshop:
-
-- [ ] **Run `docker-compose up --build`** to verify deployment
-- [ ] **Check dashboard shows seeded data** (KPI cards should have numbers)
-- [ ] **Test page load** at http://localhost:3000
-- [ ] **Verify Docker Compose logs** show "✅ Database seeded successfully"
-- [ ] **Test mobile responsiveness** (browser dev tools)
-- [ ] **Check dark mode** toggles correctly
-- [ ] **Review API routes** if extending the demo
-
----
-
-## 📄 License
-
-MIT
-
----
-
-*Built with ❤️ for workshop and webinar presentations.*
+1. State the detection and interpretability problem, project scope, and research questions.
+2. Trace a sample telemetry request through validation, rule evaluation, and explainable output.
+3. Demonstrate dashboard filtering, event investigation, and CSV export using the synthetic sample dataset.
+4. Review test cases, edge cases, score thresholds, and system limitations.
+5. Present a reproducible evaluation plan and responsible future work, such as licensed datasets and calibrated anomaly-detection baselines.
